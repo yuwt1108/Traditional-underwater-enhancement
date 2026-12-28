@@ -1,0 +1,6 @@
+build/
+*.jpg
+*.png
+*.exe
+*.obj
+.vs/
