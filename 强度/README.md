@@ -2,7 +2,7 @@
 
 [返回首页](../README.md) · [单图入口](demo_images.cpp) · [增强实现](dehaze_old.cpp)
 
-`demo_images` 读取一张彩色图，按原尺寸输出 PNG。它逐通道执行 SmoothCLAHE（限制值 16，64×64 像素块），再做归一化和带明暗保护的联合百分位拉伸。当前流程未调用物理去雾或模型推理。
+`demo_images` 读取一张彩色图，按原尺寸输出 PNG。它逐通道执行 SmoothCLAHE（限制值 16，64×64 像素块），再做归一化和带明暗保护的[联合百分位拉伸](../common/percentile_stretch.h)。当前流程未调用物理去雾或模型推理。
 
 ## Linux 单图示例
 
