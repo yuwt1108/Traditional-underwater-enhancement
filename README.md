@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 一张彩色图，或单独一张 0° 图 | [强度增强（RGB）](强度/) | 分通道 SmoothCLAHE、归一化、明暗保护拉伸 |
 | 同一场景的 3 张或 4 张偏振图 | [偏振 B](Polarization/B/) | 标准 CLAHE + 偏振复原 |
-| 同一组偏振图，想比较平滑增强效果 | [偏振 S4](Polarization/S4/) | SmoothCLAHE + 偏振复原 + 联合百分位拉伸 |
+| 同一组偏振图，想比较平滑增强效果 | [偏振 S4](Polarization/S4/) | SmoothCLAHE + 偏振复原 |
 
 ## 实拍对比
 

@@ -1,4 +1,3 @@
-#include "../../../common/percentile_stretch.h"
 #include "smooth_clahe.h"
 #include "polarizedDehaze.h"
 
@@ -927,6 +926,7 @@ void PolarizedDehazing::ReconstructImage(int N) {
 		}
 
 		mJr.convertTo(mJr, CV_8UC1, 255.0);
+		imadjust_new(mJr, mJr);
 		// // apply clahe, 20251223
 		// clahe_final->apply(mJr, mJr);
 		// imadjust(mJr, mJr);
@@ -968,6 +968,7 @@ void PolarizedDehazing::ReconstructImage(int N) {
 		}
 
 		mJg.convertTo(mJg, CV_8UC1, 255.0);
+		imadjust_new(mJg, mJg);
 		// // apply clahe, 20251223
 		// clahe_final->apply(mJg, mJg);
 		// imadjust(mJg, mJg);
@@ -1007,6 +1008,7 @@ void PolarizedDehazing::ReconstructImage(int N) {
 		}
 
 		mJb.convertTo(mJb, CV_8UC1, 255.0);
+		imadjust_new(mJb, mJb);
 		// // apply clahe, 20251223
 		// clahe_final->apply(mJb, mJb);
 		// imadjust(mJb, mJb);
@@ -1298,9 +1300,55 @@ void PolarizedDehazing::polarizationDehazeImage() {
 	task22.join();
 	task23.join();
 
-    // Apply one protected stretch after all three reconstruction tasks finish.
-    cv::merge(vector<Mat>{mJr, mJg, mJb}, mJ);
-    percentileStretch(mJ, mJ, 1.0, 99.0, true, true);
+	vector<Mat> channelJ;
+	cv::Mat mJ_ori;
+	cv::Mat mJ_gaussian;
+
+	// // 创建CLAHE对象
+    // cv::Ptr<cv::CLAHE> clahe = cv::createCLAHE();
+	// clahe->setClipLimit(2.5);      // 对比度限制
+    // clahe->setTilesGridSize(cv::Size(8, 8));  // 网格大小
+	// clahe->apply(mJr, mJr);
+	// clahe->apply(mJg, mJg);
+	// clahe->apply(mJb, mJb);
+	// // gamma correction
+	// applyGammaWithOpenCVLUT(mJr, mJg, mJb, 0.7);
+
+	// original code 
+	channelJ.push_back(mJr);
+	channelJ.push_back(mJg);
+	channelJ.push_back(mJb);
+	cv::merge(channelJ, mJ);
+	// normalize_images(mJr, mJg, mJb);
+
+	// channelJ.push_back(mJb);
+	// channelJ.push_back(mJg);
+	// channelJ.push_back(mJr);
+	// merge(channelJ, mJ);
+	// claheEqualization(mJ);
+	// // imadjust_rgb_via_luminance(mJ, mJ);
+	// // gammaCorrectionLab(mJ, 1.4);
+	
+	// cv::cvtColor(mJ, mJ, cv::COLOR_BGR2RGB);
+
+	// 2025_12_22, CLAHE
+	// mJ = processBQP(mJ);
+
+	// merge(channelJ, mJ_ori);
+	// cv::GaussianBlur(mJ_ori, mJ_gaussian, cv::Size(9, 9), 3, 3);
+	// optimized_guidedFilter_yuv(mJ_ori, mJ_ori, mJ, 15, 0.01);
+	// bilateral_filter(mJ_ori, mJ, 13, 100.0, 100.0);
+	// resize(mJ, mJ, Size(mOriCols, mOriRows), 0, 0);
+
+
+	//cout << "That resize image in degree of 0/60/120 costs " << 1000*double(t0 - start) / CLOCKS_PER_SEC << "ms" << endl;
+	//cout << "That initializes Mat variable costs " << 1000 * double(t1 - t0) / CLOCKS_PER_SEC << "ms" << endl;
+	//cout << "That get stokes vector costs " << 1000 * double(t2 - t1) / CLOCKS_PER_SEC << "ms" << endl;
+	//cout << "That get air distribution costs " << 1000 * double(t3 - t2) / CLOCKS_PER_SEC << "ms" << endl;
+	//cout << "That get air of long distance costs " << 1000 * double(t4 - t3) / CLOCKS_PER_SEC << "ms" << endl;
+	//cout << "That reconstruct image costs " << 1000 * double(t5 - t4) / CLOCKS_PER_SEC << "ms" << endl;
+	//cout << "That resize constructed image costs " << 1000 * double(end - t5) / CLOCKS_PER_SEC << "ms" << endl;
+	//cout << "dehaze method costs " << 1000 * double(end - start) / CLOCKS_PER_SEC << "ms" << endl;
 }
 
 void PolarizedDehazing::mynorm(Mat& source, Mat& output)
