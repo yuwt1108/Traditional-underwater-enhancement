@@ -8,6 +8,19 @@
 | 同一场景的 3 张或 4 张偏振图 | [偏振 B](Polarization/B/) | 标准 CLAHE + 偏振复原 |
 | 同一组偏振图，想比较平滑增强效果 | [偏振 S4](Polarization/S4/) | SmoothCLAHE + 偏振复原 |
 
+## 实拍对比
+
+每行是同一场景。强度增强只用左侧的 0° 图，偏振 B 和 S4 使用同组 0°、45°、90°、135° 四张图。点击图片可查看 1224 × 1024 大图。
+
+| 处理前 · 0° | 强度增强 | 偏振 B | 偏振 S4 |
+| :---: | :---: | :---: | :---: |
+| [![target 0](examples/target-0.jpg)](examples/target-0.jpg) | [![target rgb](examples/target-rgb.jpg)](examples/target-rgb.jpg) | [![target B](examples/target-B.jpg)](examples/target-B.jpg) | [![target S4](examples/target-S4.jpg)](examples/target-S4.jpg) |
+| [![low-light 0](examples/low-light-0.jpg)](examples/low-light-0.jpg) | [![low-light rgb](examples/low-light-rgb.jpg)](examples/low-light-rgb.jpg) | [![low-light B](examples/low-light-B.jpg)](examples/low-light-B.jpg) | [![low-light S4](examples/low-light-S4.jpg)](examples/low-light-S4.jpg) |
+| [![bottom 0](examples/bottom-0.jpg)](examples/bottom-0.jpg) | [![bottom rgb](examples/bottom-rgb.jpg)](examples/bottom-rgb.jpg) | [![bottom B](examples/bottom-B.jpg)](examples/bottom-B.jpg) | [![bottom S4](examples/bottom-S4.jpg)](examples/bottom-S4.jpg) |
+| [![rock 0](examples/rock-0.jpg)](examples/rock-0.jpg) | [![rock rgb](examples/rock-rgb.jpg)](examples/rock-rgb.jpg) | [![rock B](examples/rock-B.jpg)](examples/rock-B.jpg) | [![rock S4](examples/rock-S4.jpg)](examples/rock-S4.jpg) |
+
+前两组可观察标靶线条和暗部噪声，后两组可观察水底纹理和颜色变化。示例取自 2_Light，展示图统一转为 JPEG。
+
 ## 快速开始
 
 准备 CMake 3.16+、C++17 编译器、OpenCV 4 开发包和 OpenMP。以下命令从仓库根目录执行。
