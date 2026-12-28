@@ -11,5 +11,5 @@ target_link_libraries(underwater_enhancement PUBLIC ${OpenCV_LIBS} OpenMP::OpenM
 if(MSVC)
     target_compile_options(underwater_enhancement PUBLIC /utf-8)
 endif()
-add_executable(demo_images demo_TSA.cpp)
+add_executable(demo_images demo_images.cpp)
 target_link_libraries(demo_images PRIVATE underwater_enhancement)

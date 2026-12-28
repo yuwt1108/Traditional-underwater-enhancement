@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(ShenB LANGUAGES CXX)
+project(ShenS4 LANGUAGES CXX)
 find_package(OpenCV 4 REQUIRED)
 find_package(Threads REQUIRED)
 add_executable(shen src/main.cpp src/polarizedDehaze.cpp src/smooth_clahe.cpp)
