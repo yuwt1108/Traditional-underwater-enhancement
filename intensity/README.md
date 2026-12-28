@@ -11,14 +11,14 @@
 ~~~sh
 cmake -S . -B build/RGB -DCMAKE_BUILD_TYPE=Release
 cmake --build build/RGB
-./build/RGB/强度/demo_images input.jpg rgb.png
+./build/RGB/intensity/demo_images input.jpg rgb.png
 ~~~
 
 ## 视频与可选模块
 
 [视频示例](demo_video.cpp) 和[批处理备份](demo_TSA.cpp) 不参加默认构建。批处理备份全部为注释。
 
-视频示例需单独链接 OpenCV、OpenMP、线程库和 LibTorch，并加入 demo_video.cpp、dehaze_old.cpp、smooth_clahe.cpp 和 lut_batch_processor.cpp。设置 input_video_path、out_folder 和 enhance_video_name，从 强度 目录运行。预览时按 Esc 退出。
+视频示例需单独链接 OpenCV、OpenMP、线程库和 LibTorch，并加入 demo_video.cpp、dehaze_old.cpp、smooth_clahe.cpp 和 lut_batch_processor.cpp。设置 input_video_path、out_folder 和 enhance_video_name，从 intensity 目录运行。预览时按 Esc 退出。
 
 | 可选功能 | 代码 | [模型与数据](exported_models/) |
 | --- | --- | --- |
