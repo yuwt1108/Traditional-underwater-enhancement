@@ -13,10 +13,10 @@ build/
 *.i
 *.log
 *.mp4
-Demo/output_video/
-Demo/exported_models/*.pt
-Demo/exported_models/*.bin
-Demo/*.pt
-Demo/_utf8_tmp.cpp
+强度/output_video/
+强度/exported_models/*.pt
+强度/exported_models/*.bin
+强度/*.pt
+强度/_utf8_tmp.cpp
 _smoke_test/*.png
 _upload_manifest.json
