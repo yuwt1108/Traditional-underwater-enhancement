@@ -15,7 +15,7 @@
 
 ~~~powershell
 foreach ($v in 'B','S4') {
-    cmake -S "Polarization/$v" -B "build/$v"
+    cmake -S "polarization/$v" -B "build/$v"
     cmake --build "build/$v" --config Release
     & ".\build\$v\Release\shen.exe" 0.jpg 60.jpg 120.jpg "result_$v.png"
 }
